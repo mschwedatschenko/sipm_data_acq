@@ -1,0 +1,40 @@
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.zip
+*.txt
+*.html
+*.xml
+*_stub.v
+*_stub.vhdl
+*_funcsim.v
+*_funcsim.vhdl
+*.wcfg
+*.wdb
+
+# Vivado project directories (these are huge and regenerable)
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+
+# Generated sources
+*.gen/
+
+# Bitstream and implementation files (optional - some people keep these)
+*.bit
+*.bin
+*.mmi
+*.ltx
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
