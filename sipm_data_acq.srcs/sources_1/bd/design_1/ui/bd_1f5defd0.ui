@@ -1,0 +1,49 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.89465",
+   "Default View_TopLeft":"-64,-284",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 5 -x 1480 -y -100 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 5 -x 1480 -y -70 -defaultsOSRD
+preplace port gpio_rtl -pg 1 -lvl 5 -x 1480 -y 70 -defaultsOSRD
+preplace port gpio_rtl_0 -pg 1 -lvl 5 -x 1480 -y -550 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 2 -x 570 -y 100 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 4 -x 1300 -y -250 -defaultsOSRD
+preplace inst rst_ps7_0_50M -pg 1 -lvl 3 -x 980 -y -190 -defaultsOSRD
+preplace inst axi_bram_ctrl_0 -pg 1 -lvl 2 -x 570 -y -170 -defaultsOSRD
+preplace inst blk_mem_gen_0 -pg 1 -lvl 2 -x 570 -y -390 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 1 -x 90 -y -540 -defaultsOSRD
+preplace inst capture_0 -pg 1 -lvl 1 -x 90 -y -20 -defaultsOSRD
+preplace inst GeneratorCore_0 -pg 1 -lvl 1 -x 90 -y -260 -defaultsOSRD
+preplace inst ila_0 -pg 1 -lvl 1 -x 90 -y -400 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 4 -120 -120 320 -560 780 -300 1160
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 2 1 800 -210n
+preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 0 4 -110 -150 350 -250 800 -290 1150
+preplace netloc GeneratorCore_0_sig_out 1 0 2 -100 -160 260
+preplace netloc capture_0_bram_addr 1 1 1 300 -430n
+preplace netloc capture_0_bram_din 1 1 1 310 -390n
+preplace netloc capture_0_bram_we 1 1 1 340 -310n
+preplace netloc capture_0_bram_en 1 1 1 330 -350n
+preplace netloc axi_gpio_0_gpio_io_o 1 0 2 -90 -130 280
+preplace netloc axi_gpio_0_gpio_io_t 1 0 2 -130 -170 270
+preplace netloc axi_bram_ctrl_0_BRAM_PORTA 1 1 2 380 -530 760
+preplace netloc axi_bram_ctrl_0_BRAM_PORTB 1 1 2 370 -540 770
+preplace netloc axi_gpio_0_GPIO 1 1 4 290J -580 NJ -580 NJ -580 1460J
+preplace netloc processing_system7_0_DDR 1 2 3 NJ 50 1160 -100 N
+preplace netloc processing_system7_0_FIXED_IO 1 2 3 NJ 70 N 70 1450
+preplace netloc processing_system7_0_M_AXI_GP0 1 2 2 790 -330 NJ
+preplace netloc ps7_0_axi_periph_M00_AXI 1 1 4 360 -570 NJ -570 NJ -570 1450
+preplace netloc ps7_0_axi_periph_M01_AXI 1 0 5 -130 -180 290J -550 NJ -550 NJ -550 1440
+levelinfo -pg 1 -150 90 570 980 1300 1480
+pagesize -pg 1 -db -bbox -sgen -150 -630 1590 350
+"
+}
+{
+   "da_axi4_cnt":"3",
+   "da_board_cnt":"2",
+   "da_bram_cntlr_cnt":"2",
+   "da_clkrst_cnt":"3",
+   "da_ps7_cnt":"1"
+}
