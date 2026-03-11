@@ -1,13 +1,14 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x1A466552C49445DA",
+      "boundary_crc": "0xCC6CFA53E3D41558",
       "device": "xc7z010clg400-1",
       "gen_directory": "../../../../sipm_data_acq.gen/sources_1/bd/design_1",
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2021.1"
+      "tool_version": "2021.1",
+      "validated": "true"
     },
     "design_tree": {
       "processing_system7_0": "",
@@ -25,20 +26,77 @@
       "axi_bram_ctrl_0": "",
       "blk_mem_gen_0": "",
       "axi_gpio_0": "",
-      "capture_0": "",
       "GeneratorCore_0": "",
-      "ila_0": ""
+      "fifo_generator_0": "",
+      "capture_0": "",
+      "xlconstant_0": ""
     },
     "interface_ports": {
       "DDR": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:ddrx:1.0",
-        "vlnv": "xilinx.com:interface:ddrx_rtl:1.0"
+        "vlnv": "xilinx.com:interface:ddrx_rtl:1.0",
+        "parameters": {
+          "AXI_ARBITRATION_SCHEME": {
+            "value": "TDM",
+            "value_src": "default"
+          },
+          "BURST_LENGTH": {
+            "value": "8",
+            "value_src": "default"
+          },
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          },
+          "CAS_LATENCY": {
+            "value": "11",
+            "value_src": "default"
+          },
+          "CAS_WRITE_LATENCY": {
+            "value": "11",
+            "value_src": "default"
+          },
+          "CS_ENABLED": {
+            "value": "true",
+            "value_src": "default"
+          },
+          "DATA_MASK_ENABLED": {
+            "value": "true",
+            "value_src": "default"
+          },
+          "DATA_WIDTH": {
+            "value": "8",
+            "value_src": "default"
+          },
+          "MEMORY_TYPE": {
+            "value": "COMPONENTS",
+            "value_src": "default"
+          },
+          "MEM_ADDR_MAP": {
+            "value": "ROW_COLUMN_BANK",
+            "value_src": "default"
+          },
+          "SLOT": {
+            "value": "Single",
+            "value_src": "default"
+          },
+          "TIMEPERIOD_PS": {
+            "value": "1250",
+            "value_src": "default"
+          }
+        }
       },
       "FIXED_IO": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:display_processing_system7:fixedio:1.0",
-        "vlnv": "xilinx.com:display_processing_system7:fixedio_rtl:1.0"
+        "vlnv": "xilinx.com:display_processing_system7:fixedio_rtl:1.0",
+        "parameters": {
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          }
+        }
       },
       "gpio_rtl": {
         "mode": "Master",
@@ -46,6 +104,11 @@
         "vlnv": "xilinx.com:interface:gpio_rtl:1.0"
       },
       "gpio_rtl_0": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:gpio:1.0",
+        "vlnv": "xilinx.com:interface:gpio_rtl:1.0"
+      },
+      "gpio_rtl_1": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:gpio:1.0",
         "vlnv": "xilinx.com:interface:gpio_rtl:1.0"
@@ -1468,7 +1531,79 @@
         "vlnv": "xilinx.com:ip:axi_gpio:2.0",
         "xci_name": "design_1_axi_gpio_0_0",
         "xci_path": "ip\\design_1_axi_gpio_0_0\\design_1_axi_gpio_0_0.xci",
-        "inst_hier_path": "axi_gpio_0"
+        "inst_hier_path": "axi_gpio_0",
+        "parameters": {
+          "C_ALL_INPUTS_2": {
+            "value": "1"
+          },
+          "C_ALL_OUTPUTS": {
+            "value": "1"
+          },
+          "C_IS_DUAL": {
+            "value": "1"
+          }
+        }
+      },
+      "GeneratorCore_0": {
+        "vlnv": "xilinx.com:module_ref:GeneratorCore:1.0",
+        "xci_name": "design_1_GeneratorCore_0_0",
+        "xci_path": "ip\\design_1_GeneratorCore_0_0\\design_1_GeneratorCore_0_0.xci",
+        "inst_hier_path": "GeneratorCore_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "GeneratorCore",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "adc_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "50000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_processing_system7_0_0_FCLK_CLK0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "trigger": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "acquisition_length": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "clk_sync": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "sig_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "fifo_generator_0": {
+        "vlnv": "xilinx.com:ip:fifo_generator:13.2",
+        "xci_name": "design_1_fifo_generator_0_0",
+        "xci_path": "ip\\design_1_fifo_generator_0_0\\design_1_fifo_generator_0_0.xci",
+        "inst_hier_path": "fifo_generator_0",
+        "parameters": {
+          "Input_Data_Width": {
+            "value": "32"
+          },
+          "Output_Data_Width": {
+            "value": "32"
+          }
+        }
       },
       "capture_0": {
         "vlnv": "xilinx.com:module_ref:capture:1.0",
@@ -1522,6 +1657,28 @@
             "left": "31",
             "right": "0"
           },
+          "fifo_din": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "fifo_wr_en": {
+            "direction": "O"
+          },
+          "fifo_full": {
+            "direction": "I"
+          },
+          "fifo_dout": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "fifo_empty": {
+            "direction": "I"
+          },
+          "fifo_rd_en": {
+            "direction": "O"
+          },
           "bram_addr": {
             "direction": "O",
             "left": "31",
@@ -1533,65 +1690,31 @@
             "right": "0"
           },
           "bram_we": {
-            "direction": "O"
+            "direction": "O",
+            "left": "3",
+            "right": "0"
           },
           "bram_en": {
             "direction": "O"
+          },
+          "capture_done": {
+            "direction": "O"
           }
         }
       },
-      "GeneratorCore_0": {
-        "vlnv": "xilinx.com:module_ref:GeneratorCore:1.0",
-        "xci_name": "design_1_GeneratorCore_0_0",
-        "xci_path": "ip\\design_1_GeneratorCore_0_0\\design_1_GeneratorCore_0_0.xci",
-        "inst_hier_path": "GeneratorCore_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "GeneratorCore",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "adc_clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "50000000",
-                "value_src": "user_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "design_1_processing_system7_0_0_FCLK_CLK0",
-                "value_src": "default_prop"
-              }
-            }
+      "xlconstant_0": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "xci_name": "design_1_xlconstant_0_0",
+        "xci_path": "ip\\design_1_xlconstant_0_0\\design_1_xlconstant_0_0.xci",
+        "inst_hier_path": "xlconstant_0",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "0"
           },
-          "trigger": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "acquisition_length": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "clk_sync": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "sig_out": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
+          "CONST_WIDTH": {
+            "value": "32"
           }
         }
-      },
-      "ila_0": {
-        "vlnv": "xilinx.com:ip:ila:6.2",
-        "xci_name": "design_1_ila_0_0",
-        "xci_path": "ip\\design_1_ila_0_0\\design_1_ila_0_0.xci",
-        "inst_hier_path": "ila_0"
       }
     },
     "interface_nets": {
@@ -1611,6 +1734,12 @@
         "interface_ports": [
           "gpio_rtl_0",
           "axi_gpio_0/GPIO"
+        ]
+      },
+      "axi_gpio_0_GPIO2": {
+        "interface_ports": [
+          "gpio_rtl_1",
+          "axi_gpio_0/GPIO2"
         ]
       },
       "processing_system7_0_DDR": {
@@ -1654,12 +1783,7 @@
       "axi_gpio_0_gpio_io_o": {
         "ports": [
           "axi_gpio_0/gpio_io_o",
-          "capture_0/trigger"
-        ]
-      },
-      "axi_gpio_0_gpio_io_t": {
-        "ports": [
-          "axi_gpio_0/gpio_io_t",
+          "capture_0/trigger",
           "capture_0/acq_length"
         ]
       },
@@ -1687,6 +1811,48 @@
           "blk_mem_gen_0/web"
         ]
       },
+      "capture_0_capture_done": {
+        "ports": [
+          "capture_0/capture_done",
+          "axi_gpio_0/gpio2_io_i"
+        ]
+      },
+      "capture_0_fifo_din": {
+        "ports": [
+          "capture_0/fifo_din",
+          "fifo_generator_0/din"
+        ]
+      },
+      "capture_0_fifo_rd_en": {
+        "ports": [
+          "capture_0/fifo_rd_en",
+          "fifo_generator_0/rd_en"
+        ]
+      },
+      "capture_0_fifo_wr_en": {
+        "ports": [
+          "capture_0/fifo_wr_en",
+          "fifo_generator_0/wr_en"
+        ]
+      },
+      "fifo_generator_0_dout": {
+        "ports": [
+          "fifo_generator_0/dout",
+          "capture_0/fifo_dout"
+        ]
+      },
+      "fifo_generator_0_empty": {
+        "ports": [
+          "fifo_generator_0/empty",
+          "capture_0/fifo_empty"
+        ]
+      },
+      "fifo_generator_0_full": {
+        "ports": [
+          "fifo_generator_0/full",
+          "capture_0/fifo_full"
+        ]
+      },
       "processing_system7_0_FCLK_CLK0": {
         "ports": [
           "processing_system7_0/FCLK_CLK0",
@@ -1698,8 +1864,10 @@
           "axi_bram_ctrl_0/s_axi_aclk",
           "axi_gpio_0/s_axi_aclk",
           "ps7_0_axi_periph/M01_ACLK",
-          "capture_0/clk",
-          "GeneratorCore_0/adc_clk"
+          "GeneratorCore_0/adc_clk",
+          "blk_mem_gen_0/clkb",
+          "fifo_generator_0/clk",
+          "capture_0/clk"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -1718,6 +1886,13 @@
           "axi_gpio_0/s_axi_aresetn",
           "ps7_0_axi_periph/M01_ARESETN",
           "capture_0/rst"
+        ]
+      },
+      "xlconstant_0_dout": {
+        "ports": [
+          "xlconstant_0/dout",
+          "GeneratorCore_0/trigger",
+          "GeneratorCore_0/acquisition_length"
         ]
       }
     },
