@@ -38,7 +38,7 @@ module capture(
     output reg fifo_rd_en,
 
     // BRAM write port
-    output reg [31:0] bram_addr,
+    output reg [12:0] bram_addr,
     output reg [31:0] bram_din,
     output reg [3:0] bram_we,
     output reg bram_en,
@@ -58,7 +58,6 @@ module capture(
     always@(posedge clk) begin
         if(rst) begin
             sample_counter <= 0;
-            capturing <=0;
             bram_we <= 4'b0000;
             bram_en <= 0;
             state <= IDLE;
@@ -87,7 +86,7 @@ module capture(
                 //fifo can take all samples as fast as they come in
                 CAPTURING: begin
                     //write samples to fifo
-                    if(!fifo_full && sample_count < acq_length) begin
+                    if(!fifo_full && sample_counter < acq_length) begin
                         fifo_din <= signal_in;
                         fifo_wr_en <= 1; 
                         sample_counter <= sample_counter +1; //increment address
@@ -107,7 +106,11 @@ module capture(
                     if (!fifo_empty && bram_write_addr < acq_length[12:0]) begin
                         // Read from FIFO
                         fifo_rd_en <= 1;
-                        
+
+                        end else begin
+                            fifo_rd_en <= 0;
+                        end
+                                        
                         // Write to BRAM (FIFO output is delayed by 1 cycle)
                         if (fifo_rd_en) begin  // This ensures we're writing valid data
                             bram_addr <= bram_write_addr;
@@ -124,10 +127,10 @@ module capture(
                         fifo_rd_en <= 0;
                         bram_we <= 4'b0000;
                         bram_en <= 0;
-                        
-                        if (fifo_empty) begin
+                    end
+
+                    if (fifo_empty && !fifo_rd_en) begin
                             state <= DONE;
-                        end
                     end
                 end
 

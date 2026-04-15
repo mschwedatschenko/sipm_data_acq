@@ -52,16 +52,28 @@ begin
 			sig_out  <= std_logic_vector(to_unsigned(pulse(i),32));
 			holder	 <=	std_logic_vector(to_signed(pulse(i),16)); -- purpose is to hold the signal value to be appended to data_and_time in concatenate process
 			clk_sync <= std_logic_vector(to_signed(clk(j),16));
-			if counter = 1000000 then
-				counter := 0;
-				j       <= j + 1;
-				i       <= i + 1;
-				if (i=numb-1) then
-					i <= 0;
-					if (j=numb_clk-1) then 
-						j <= 0;
-					end if;
-				end if;
+--			if counter = 1000000 then
+--				counter := 0;
+--				j       <= j + 1;
+--				i       <= i + 1;
+--				if (i=numb-1) then
+--					i <= 0;
+--					if (j=numb_clk-1) then 
+--						j <= 0;
+--					end if;
+--				end if;
+--			end if;
+			--increment every clock cycle, every 8ns instead of every 8ms
+			if i < numb - 1 then
+				i <= i + 1;
+			else
+				i <= 0;
+			end if;
+
+			if j < numb_clk - 1 then
+				j <= j + 1;
+			else
+				j <= 0;
 			end if;
 		end if;
 	end process generator;
